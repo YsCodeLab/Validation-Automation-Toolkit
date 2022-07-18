@@ -49,9 +49,6 @@ echo "---Running setup scripts---"
 echo "---Setting up Athena---"
 asetup Athena,22.0.32
 
-echo "---Setting up helperscript commands---"
-source ../../../ftagphysvalhelpers/misc/helper_scripts/define_commands.sh
-
 
 echo "---Setting up rucio---"
 echo "Running: \"ruciosetup\""
