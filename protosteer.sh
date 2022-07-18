@@ -113,7 +113,7 @@ echo "---Making ROCcurves---"
 echo "Running\"makeROCcurves; makeROCcurves_VRTrack $sample\" "
 echo "Press enter to continue."
 read
-makeROCcurves; makeROCcurves_VRTrack $sample
+makeROCcurves $sample ; makeROCcurves_VRTrack $sample
 )
 
 (
