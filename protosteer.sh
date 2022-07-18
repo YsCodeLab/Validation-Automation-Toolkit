@@ -1,15 +1,17 @@
 #!/bin/bash
 #TODO make function run command
 
-run_date=Rel22_15-07-22
+run_date=Rel22_protosteer
 
 task_name=task1B
 sample=ttbar
 
 file1="ref2"
+container_tag1="valid1"
 reco_tag1=s3822_r13559_p5061_p5062_p5063
 
 file2="test"
+container_tag1="valid1"
 reco_tag2=s3822_r13560_p5061_p5062_p5063
 
 echo "===Initial Config==="
@@ -22,14 +24,14 @@ echo "file2: " $file2
 echo "reco_tag2" $reco_tag2
 echo "======================"
 echo
+
+echo "Press enter to continue."
 read
 #make a log file
 
 
 # source setup
 echo "---Running setup scripts---"
-echo "Press enter to continue."
-read
 
 echo "---Setting up Athena---"
 asetup Athena,22.0.32
@@ -63,10 +65,10 @@ cprunscript $sample
 
 (
 echo "---Downloading $file1 sample from Rucio---"
-echo "Running: \"ruciodownload $sample $reco_tag1 $file1\""
+echo "Running: \"ruciodownload $sample $reco_tag1 $container_tag1 $file1\""
 echo "Press enter to continue."
 read
-ruciodownload $sample $reco_tag1 $file1
+ruciodownload $sample $reco_tag1 $container_tag1 $file1
 )
 
 (
@@ -74,7 +76,7 @@ echo "---Downloading $file2 sample from Rucio---"
 echo "Running: \"ruciodownload $sample $reco_tag2 $file2\""
 echo "Press enter to continue."
 read
-ruciodownload $sample $reco_tag2 $file2
+ruciodownload $sample $reco_tag2 $container_tag2 $file2
 )
 
 (
