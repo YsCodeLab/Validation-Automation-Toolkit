@@ -1,18 +1,32 @@
 #!/bin/bash
 #TODO make function run command
+#TODO print out error messages
 
 run_date=Rel22_protosteer
 
 task_name=task1B
-sample=ttbar
+sample=Zprime
 
 file1="ref2"
-container_tag1="valid1"
+scope_tag1="valid1"
 reco_tag1=s3822_r13559_p5061_p5062_p5063
 
 file2="test"
-container_tag1="valid1"
+scope_tag2="valid1"
 reco_tag2=s3822_r13560_p5061_p5062_p5063
+
+echo "sample: " $sample
+
+if [ $sample == "ttbar" ]
+    then DSID=601229
+        echo "DSID set for ttbar"
+elif [ $sample == "Zprime" ]
+    then
+        echo "DSID set for Zprime"
+        DSID=801271
+fi
+
+echo "DSID: " $DSID
 
 echo "===Initial Config==="
 echo "run_date: " $run_date
@@ -24,7 +38,6 @@ echo "file2: " $file2
 echo "reco_tag2" $reco_tag2
 echo "======================"
 echo
-
 echo "Press enter to continue."
 read
 #make a log file
@@ -65,18 +78,18 @@ cprunscript $sample
 
 (
 echo "---Downloading $file1 sample from Rucio---"
-echo "Running: \"ruciodownload $sample $reco_tag1 $container_tag1 $file1\""
+echo "Running: \"ruciodownload $sample $reco_tag1 $scope_tag1 $file1\""
 echo "Press enter to continue."
 read
-ruciodownload $sample $reco_tag1 $container_tag1 $file1
+ruciodownload $sample $reco_tag1 $scope_tag1 $file1
 )
 
 (
 echo "---Downloading $file2 sample from Rucio---"
-echo "Running: \"ruciodownload $sample $reco_tag2 $file2\""
+echo "Running: \"ruciodownload $sample $reco_tag2 $scope_tag2 $file2\""
 echo "Press enter to continue."
 read
-ruciodownload $sample $reco_tag2 $container_tag2 $file2
+ruciodownload $sample $reco_tag2 $scope_tag2 $file2
 )
 
 (
@@ -94,8 +107,6 @@ echo "Press enter to continue."
 read
 makewebdisplay $file1 $file2
 )
-#[ $? ] && echo "makewebdisplay sucessful."
-#[ $? ] || echo "makewebdisplay failed."
 
 (
 echo "---Making ROCcurves---"
