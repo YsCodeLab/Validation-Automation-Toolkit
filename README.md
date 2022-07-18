@@ -3,7 +3,6 @@
 ## Set up repo
 ```
 git clone ssh://git@gitlab.cern.ch:7999/ywng/b-tagging-phyval-steering.git
-git submodule update --init
 git submodule update --init --recursive
 ``````
 
