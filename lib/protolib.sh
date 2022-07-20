@@ -2,7 +2,7 @@
 
 Run_setupAthena(){
 echo "---Setting up Athena---"
-asetup Athena,22.0.32
+asetup Athena,$1
 }
 
 Run_setupRucio(){

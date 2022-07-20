@@ -15,6 +15,7 @@ file2="test"
 scope_tag2="valid1"
 reco_tag2=s3822_r13560_p5061_p5062_p5063
 
+athena_version="22.0.32"
 
 if [ $sample == "ttbar" ]
     then DSID=601229
@@ -43,7 +44,7 @@ read
 
 source $ROOTDIR/lib/protolib.sh
 
-Run_setupAthena
+Run_setupAthena $athena_version
 Run_setupRucio
 (Run_makesubdir)
 (Run_cprunscript)
