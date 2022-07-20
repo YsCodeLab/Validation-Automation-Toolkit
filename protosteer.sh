@@ -1,6 +1,7 @@
 #!/bin/bash
 #TODO make function run command
 #TODO print out error messages
+#TODO turn these all to athena scripts
 
 run_date=Rel22_protosteer
 
@@ -32,10 +33,12 @@ echo "run_date: " $run_date
 echo "task_name: " $task_name
 echo "sample: " $sample
 echo "DSID: " $DSID
-echo "file1: " $file1
+echo "scope_tag1: " $scope_tag1
 echo "reco_tag1" $reco_tag1
-echo "file2: " $file2
+echo "file1: " $file1
+echo "scope_tag2: " $scope_tag2
 echo "reco_tag2" $reco_tag2
+echo "file2: " $file2
 echo "======================"
 echo
 echo "Press enter to continue."
