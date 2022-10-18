@@ -2,6 +2,8 @@
 
 Run_setupAthena(){
 echo "---Setting up Athena---"
+echo $1
+echo "asetup Athena,$1"
 asetup Athena,$1
 }
 
@@ -52,6 +54,14 @@ read
 applymerging $file1 $file2
 }
 
+Run_mergefilessolo(){
+echo "---Merging files downloaded from Rucio ---"
+echo "Running: \"applymerging $file1\" "
+echo "Press enter to continue."
+read
+applymerging $file1
+}
+
 
 Run_makeplots(){
 echo "---Make plots and webdisplay ---"
@@ -59,6 +69,15 @@ echo "Running: \"makewebdisplay $file1 $file2\" "
 echo "Press enter to continue."
 read
 makewebdisplay $file1 $file2
+make_web_display.py  --outdir=plots $MERGED_TESTFILE --title=$TEST_NAME --logy --normalize --ratio --startpath="BTag" --ratiorange=0.5
+}
+
+Run_makeplotssolo(){
+echo "---Make plots and webdisplay ---"
+echo "Running: \"makewebdisplay $file1 $file2\" "
+echo "Press enter to continue."
+read
+makewebdisplaysolo $file1
 }
 
 Run_makeROC(){

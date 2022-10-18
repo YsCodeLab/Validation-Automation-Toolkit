@@ -47,6 +47,8 @@ read
 
 source $ROOTDIR/lib/protolib.sh
 
+echo athena version $athena_version
+
 Run_setupAthena $athena_version
 Run_setupRucio
 (Run_makesubdir)
