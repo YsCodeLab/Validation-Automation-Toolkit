@@ -3,21 +3,22 @@
 #TODO print out error messages
 #TODO turn these all to athena scripts
 
-run_date=Rel22_protosteer
+run_date=Rel22_XXXXXXXXXX
 
-task_name=task1B
-sample=Zprime
+task_name=taskXX
+# Zprime or ttbar
+sample=XXXXXXXX
 
-file1="ref2"
+file1="ref"
 scope_tag1="valid1"
-reco_tag1=s3822_r13559_p5061_p5062_p5063
+reco_tag1=XXXXXXX
 
 file2="test"
 scope_tag2="valid1"
-reco_tag2=s3822_r13560_p5061_p5062_p5063
+reco_tag2=XXXXXX
 
 athena_version="22.0.32"
-
+# ----Do not chnage below line 21 -----
 if [ $sample == "ttbar" ]
     then DSID=601229
         echo "DSID set for ttbar"
