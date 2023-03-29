@@ -1,48 +1,23 @@
 # Prototype steering script for btagging physical validation 
 
-## Set up repo
+## Installation
+
 ```
 git clone ssh://git@gitlab.cern.ch:7999/ywng/b-tagging-phyval-steering.git
 git submodule update --init --recursive
-``````
+```
 
-## Set up environment + rucio
+## Setup environment
+
 Change USERNAME to fit your rucio username in setup.sh
 ```
 source setup.sh 
 
 ```
-## Example: Running a single task
-Edit the protosteer.sh script. Fill in the correct Rel name/tag/container etc.
-```
-run_date=Rel22_protosteer
-
-task_name=task1B
-sample=Zprime
-
-file1="ref2"
-scope_tag1="valid1"
-reco_tag1=s3822_r13559_p5061_p5062_p5063
-
-file2="test"
-scope_tag2="valid1"
-reco_tag2=s3822_r13560_p5061_p5062_p5063
-```
-
-Now to run the task:
-```
-mkdir task_toy
-cp protosteer.sh task_toy
-cd task_toy
-source protosteer.sh
-```
-Protosteer is split into steps, can comment/modify steps as needed, the default follows a typical run down. 
-```
-```
 
 
+#  Example1 : Running multiple tasks_
 
-## Example: Running tasks in bulk
 1. Using setup-job.py to set up multiple steer.sh in 
 
 In setup job, change the configuration to include multiple validation tasks, the following is an example: 
@@ -85,6 +60,7 @@ python setup-job.py
 ```
 Following this, multiple steer files should be gerenerated:
 
+```
 directory: Rel22_DD-MM-YY/taskA_Zprime
 steer_file:  Rel22_DD-MM-YY/taskA_Zprime/steer_taskA_Zprime.sh
 directory: Rel22_DD-MM-YY/taskA_ttbar
@@ -109,5 +85,45 @@ python bulk_move.py --folder Rel_XX_XX_XX
 ```
 
 All files should then be sent to the desingated space to generate webplot. 
+
+
+# Example1: Running a single task
+ Edit the *protosteer.sh* script. Fill in the correct Rel name/tag/container etc.
+```
+run_date=Rel22_protosteer
+
+task_name=task1B
+sample=Zprime
+
+file1="ref2"
+scope_tag1="valid1"
+reco_tag1=s3822_r13559_p5061_p5062_p5063
+
+file2="test"
+scope_tag2="valid1"
+reco_tag2=s3822_r13560_p5061_p5062_p5063
+```
+
+Now to run the *protosteer.sh* script:
+```
+mkdir task_toy
+cp protosteer.sh task_toy
+cd task_toy
+source protosteer.sh
+```
+
+Protosteer is split into steps, can comment/modify steps as needed, the default follows a typical run down. 
+```
+Run_setupAthena $athena_version
+#Run_setupRucio
+(Run_makesubdir)
+(Run_cprunscript)
+(Run_ruciodownload1)
+(Run_ruciodownload2)
+(Run_mergefiles)
+(Run_makeplots)
+(Run_makeROC)
+#(Run_cptoweb)
+```
 
 
