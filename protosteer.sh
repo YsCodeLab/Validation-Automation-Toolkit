@@ -53,12 +53,10 @@ Run_setupAthena $athena_version
 #Run_setupRucio
 (Run_makesubdir)
 (Run_cprunscript)
-#TODO combine 1 and 2
 (Run_ruciodownload1)
 (Run_ruciodownload2)
 (Run_mergefiles)
 (Run_makeplots)
-(makeROCcurve $sample PFlow)
-(makeROCcurve $sample VR)
+(Run_makeROC)
 #(Run_cptoweb)
 
