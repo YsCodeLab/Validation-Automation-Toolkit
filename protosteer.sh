@@ -42,8 +42,7 @@ echo "reco_tag2" $reco_tag2
 echo "file2: " $file2
 echo "======================"
 echo
-echo "Press enter to continue."
-read
+sleep 5
 #make a log file
 
 source $ROOTDIR/lib/protolib.sh
@@ -51,7 +50,7 @@ source $ROOTDIR/lib/protolib.sh
 echo athena version $athena_version
 
 Run_setupAthena $athena_version
-Run_setupRucio
+#Run_setupRucio
 (Run_makesubdir)
 (Run_cprunscript)
 #TODO combine 1 and 2
@@ -59,6 +58,7 @@ Run_setupRucio
 (Run_ruciodownload2)
 (Run_mergefiles)
 (Run_makeplots)
-(Run_makeROC)
-(Run_cptoweb)
+(makeROCcurve $sample PFlow)
+(makeROCcurve $sample VR)
+#(Run_cptoweb)
 

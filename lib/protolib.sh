@@ -73,9 +73,10 @@ makewebdisplaysolo $file1
 
 Run_makeROC(){
 echo "---Making ROCcurves---"
-echo "Running\"makeROCcurves; makeROCcurves_VRTrack $sample\" "
+echo "Running\"makeROCcurves $sample JETTYPE; makeROCcurves_VRTrack $sample JETTYPE\" "
 sleep 5
-makeROCcurves $sample ; makeROCcurves_VRTrack $sample
+makeROCcurves $sample PFlow
+makeROCcurves $sample VR
 }
 
 Run_cptoweb(){
@@ -90,5 +91,14 @@ cptoweb ${run_date} ${task_name}_${sample}
 else 
 scptoweb ${run_date} ${task_name}_${sample}
 fi 
+}
+
+Run_bulk_cptoweb(){
+echo "---Copying plots to atlas web---"
+echo "Running: \"cptoweb ${run_date} ${task_name}_${sample}\" "
+sleep 5
+HOSTNAME=`hostname`
+echo HOSTNAME: $HOSTNAME
+bulk_scptoweb ${run_date} ${task_name}_${sample}
 }
 
