@@ -1,5 +1,5 @@
 import os
-
+# Author: Yvonne Ng ; Email: yvonne.ng@desy.de; 2023-4-1
 ##----------Configuration-----#
 sample_steer="./protosteer.sh"
 
