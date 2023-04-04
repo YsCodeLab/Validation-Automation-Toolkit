@@ -1,8 +1,8 @@
 [submodule "ftagphysvalhelpers"]
 	path = ftagphysvalhelpers
-	url = ssh://git@gitlab.cern.ch:7999/ywng/ftagphysvalhelpers.git
+	url = ssh://git@gitlab.cern.ch:7999/atlas-flavor-tagging-tools/software/physics-validation/ftagphysvalpresentationnhelpertools.git
 	branch = master
 [submodule "athena_run_scripts"]
 	path = athena_run_scripts
 	url = ssh://git@gitlab.cern.ch:7999/ywng/btagging-athena-runscript.git
-	branch = 23.0
+	branch = master

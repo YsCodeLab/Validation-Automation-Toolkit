@@ -1,6 +1,6 @@
 import os
 import argparse
-#It's not possible to use scp to send to multiple location all at once
+#Author: Yvonne Ng; yvonne.ng@desy.de; 2023-4-1
 
 parser=argparse.ArgumentParser(description="")
 parser.add_argument("--folder", type=str, required=True)
@@ -13,9 +13,7 @@ username="ywng"
 target_dir="/afs/cern.ch/atlas/groups/validation/Btagging/"
 
 fileslist_to_scp=[]
-#dict_file_list={(subdir,[]) for subdir in subdirs }
 dict_file_list=dict([(subdir,[]) for subdir in subdirs ])
-print(dict_file_list)
 
 for subdir in subdirs:
 	dict_file_list[subdir].append("%s/%s/plots"%(folder, subdir))
@@ -28,16 +26,9 @@ create_dir_list=" ".join(create_dirs)
 dict_files=dict([(key," ".join(dict_file_list[key])) for key in dict_file_list])
 
 
-#subdir_list=" ".join(create_dirs)
-#print("file_list: ", file_list)
-#print("create_dirs_list: ", create_dir_list)
-
 local_dir_list=" ".join(subdirs)
 print("dict_files", dict_files)
 print("remote_dir_list: ", create_dir_list)
-
-	#ssh $USERNAME@lxplus.cern.ch mkdir -p 
-	#"cp -r %s 
 
 new_plot_dir=folder+"_plots"
 

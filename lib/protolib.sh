@@ -1,5 +1,7 @@
 #!/bin/bash
 
+#Author: Yvonne Ng; yvonne.ng@desy.de 2023-4-1
+
 Run_setupAthena(){
 echo "---Setting up Athena---"
 echo $1
