@@ -1,7 +1,15 @@
 # Btagging physical validation - Automation script
 
-Author: Yvonne Ng 2023-4-4
+
 This script takes in basic configuration of FTAG physval tasks and automate the physics validation workflow.
+
+
+Author: Yvonne Ng 
+
+Email: yvonne.ng@DESY.de
+
+Created: 2023-4-4
+
 
 
 ## Installation
