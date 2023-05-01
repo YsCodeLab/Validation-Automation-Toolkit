@@ -8,7 +8,7 @@
 run_date=Rel22_XXXXXXXXXX
 
 task_name=taskXX
-# Zprime or ttbar
+# Zprime or ttbar or EZprime
 sample=XXXXXXXX
 
 file1="ref"
@@ -28,6 +28,10 @@ elif [ $sample == "Zprime" ]
     then
         echo "DSID set for Zprime"
         DSID=801271
+elif [ $sample == "EZprime" ]
+    then
+        echo "DSID set for Zprime"
+        DSID=800030
 fi
 
 
