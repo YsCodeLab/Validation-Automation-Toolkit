@@ -55,14 +55,14 @@ source $ROOTDIR/lib/protolib.sh
 
 echo athena version $athena_version
 
-Run_setupAthena $athena_version
-##Run_setupRucio
-(Run_makesubdir)
+#Run_setupAthena $athena_version
+###Run_setupRucio
+#(Run_makesubdir)
 (Run_cprunscript)
-(Run_ruciodownload1)
-(Run_ruciodownload2)
-(Run_mergefiles)
-(Run_makeplots)
+#(Run_ruciodownload1)
+#(Run_ruciodownload2)
+#(Run_mergefiles)
+#(Run_makeplots)
 (Run_makeROC)
 #(Run_cptoweb)
 

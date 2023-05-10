@@ -8,7 +8,8 @@ args=parser.parse_args()
 
 subdirs=os.listdir(args.folder)
 folder=args.folder
-username="ywng"
+username=os.environ.get("USERNAME")
+print("username: ", username)
 
 target_dir="/afs/cern.ch/atlas/groups/validation/Btagging/"
 
@@ -27,8 +28,6 @@ dict_files=dict([(key," ".join(dict_file_list[key])) for key in dict_file_list])
 
 
 local_dir_list=" ".join(subdirs)
-print("dict_files", dict_files)
-print("remote_dir_list: ", create_dir_list)
 
 new_plot_dir=folder+"_plots"
 
@@ -36,16 +35,12 @@ for key, value in dict_files.items():
 	command="mkdir -p %s/%s"%(new_plot_dir, key)
 	new_plot_subdir=new_plot_dir+"/"+key
 	command2="cp -r %s %s"%(value, new_plot_subdir)
-	print("command1: ", command)
-	print("command2: ", command2)
 	os.system(command)
 	os.system(command2)
 	
 
 command3="ssh %s@lxplus.cern.ch mkdir -p %s/%s"%(username, target_dir, folder)
-print("command3: ", command3)
 os.system(command3)
 
 command4="scp -r %s/* ywng@lxplus.cern.ch:%s/%s"%(new_plot_dir, target_dir, folder)
-print("command4: ", command4)
 os.system(command4)

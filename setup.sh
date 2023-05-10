@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# --Change it to your username
+export USERNAME=ywng
+
 ROOTDIR=$PWD
 RUNSCRIPTDIR=$PWD/athena_run_scripts
 source ~/.bashrc
@@ -9,7 +12,5 @@ source lib/runlib.sh
 ruciosetup
 
 # For scp/rucio
-# --Change it to your username
-USERNAME=ywng
 
 
