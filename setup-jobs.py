@@ -56,7 +56,7 @@ with open("overall_steer.sh",'w') as f_overall:
 			print("steer_file: ", steer_file)
 			#with open(sample_steer,'r') as f:
 			f_overall.write("cd %s \n "%(directory))
-			f_overall.write("source steer_%s_%s.sh | tee run_steer.log \n")
+			f_overall.write("source steer_%s_%s.sh | tee run_steer.log \n"%(task["name"], process))
 			f_overall.write("cd %s \n"%(working_dir))
 
 			with open(sample_steer,'r') as f:
@@ -78,5 +78,5 @@ with open("overall_steer.sh",'w') as f_overall:
 					f2.write("reco_tag2=%s\n\n"%task["reco_tag2"])
 					f2.write("#----End of Configurations-----\n")
 		
-					f2.writelines(f.readlines()[21:64])
+					f2.writelines(f.readlines()[21:])
 			f2.close()
