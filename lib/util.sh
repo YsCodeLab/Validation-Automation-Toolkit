@@ -76,8 +76,10 @@ ruciols()
         then  $DSID=801271; echo $1
     elif [ $1=="ttbar" ]
         then $DSID=601229
+    elif [ $1=="Gammatautau" ]
+		then $DSID=801002; echo $1
     fi
-    echo DSID
+    echo DSID $DSID
     reco_tag=$2
     container=$3
     rucio  ls --filter type=DATASET $3:$3*$DSID*NTUP*$reco_tag*tid*
@@ -100,6 +102,8 @@ ruciodownload(){ #arg1: ttbar/Zprime #arg2: recostring #arg3: folder
         then $DSID=601229
     elif [ $1=="EZprime" ]
         then $DSID=800030
+    elif [ $1=="Gammatautau" ]
+		then $DSID=801002; echo $1
     fi
     echo DSID $DSID
     reco_tag=$2
@@ -170,7 +174,7 @@ applymerging() {
 
 makewebdisplay() {
   #setupATLAS --quiet
-  # asetup 21.0.20,here
+  #asetup 21.0.20,here
   #asetup Athena,22.0.32
   echo "" >> log.txt
   echo "make webdisplay" >> log.txt
@@ -187,17 +191,24 @@ makeROCcurves() {
   then
      $1="Zprime"
   fi
+  sample = $1
 
-  echo "making dir: mkdir -p ROC_$2/eff_vs_pt_$1 and mkdir -p ROC_$2/eff_vs_Lxy"
-  mkdir -p ROC_$2/eff_vs_pt_$1
+  if [ $1=="Gammatautau" ] 
+  then
+     $sample="ttbar"
+  fi
+ 
+
+  echo "making dir: mkdir -p ROC_$2/eff_vs_pt_$sample and mkdir -p ROC_$2/eff_vs_Lxy"
+  mkdir -p ROC_$2/eff_vs_pt_$sample
   mkdir -p ROC_$2/eff_vs_Lxy
   echo "make ROC curves" >> log.txt
   echo sed -i "71s/.*/TString jetType=\"$2\";/" Draw_PhysVal_btagROC.c; 
   echo 
   sed -i "71s/.*/TString jetType=\"$2\";/" Draw_PhysVal_btagROC.c; 
   echo 
-  echo root -l -b -q "Draw_PhysVal_btagROC.c+(\"$1\", \"$2\")" 
-  root -l -b -q "Draw_PhysVal_btagROC.c+(\"$1\", \"$2\")" >> ROC_log.txt
+  echo root -l -b -q "Draw_PhysVal_btagROC.c+(\"$sample\", \"$2\")" 
+  root -l -b -q "Draw_PhysVal_btagROC.c+(\"$sample\", \"$2\")" >> ROC_log.txt
   python CreatePhysValWebPage.py -i ROC_$2/
 }
 

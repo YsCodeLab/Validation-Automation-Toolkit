@@ -70,6 +70,7 @@ Run_makeplotssolo(){
 echo "---Make plots and webdisplay ---"
 echo "Running: \"makewebdisplay $file1 $file2\" "
 sleep 5 
+asetup Athena,22.0.32
 makewebdisplaysolo $file1
 }
 
